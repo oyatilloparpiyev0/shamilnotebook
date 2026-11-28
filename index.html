@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOTEBOOK STORE — Global Laptop & Notebook Marketplace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="responsive.css" />
+</head>
+<body>
+  <!-- STICKY NAVBAR -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand-logo" data-route="home">
+        <span class="logo-mark">NB</span>
+        <span class="logo-text">NOTEBOOK <span>STORE</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home" class="nav-link active" data-route="home">Home</a>
+        <a href="#catalog" class="nav-link" data-route="catalog">All Notebooks</a>
+        <a href="#brands" class="nav-link" data-route="brands">Brands</a>
+        <a href="#countries" class="nav-link" data-route="countries">Countries</a>
+        <a href="#categories" class="nav-link" data-route="categories">Categories</a>
+        <a href="#about" class="nav-link" data-route="about">About Us</a>
+        <a href="#contact" class="nav-link" data-route="contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="quickSearchBtn" title="Search Notebooks" aria-label="Search Notebooks">🔍</button>
+        <button class="icon-btn" id="themeToggleBtn" title="Toggle Dark/Light Mode" aria-label="Toggle Theme">☀️</button>
+        <button class="icon-btn" id="wishlistBtn" title="Wishlist" aria-label="Wishlist">
+          ♡ <span class="badge-count" id="wishlistCount">0</span>
+        </button>
+        <button class="icon-btn cart-trigger" id="cartBtn" title="Shopping Cart" aria-label="Shopping Cart">
+          🛒 <span class="badge-count" id="cartCount">0</span>
+        </button>
+        <button class="btn btn-primary btn-sm auth-trigger" id="authBtn">Login / Register</button>
+        <button class="hamburger" id="hamburgerBtn" aria-label="Menu">☰</button>
+      </div>
+    </div>
+
+    <!-- Expandable Search Bar -->
+    <div class="search-drawer" id="searchDrawer">
+      <div class="container search-drawer-inner">
+        <input type="text" class="input" id="globalSearchInput" placeholder="Search 180+ laptops by model, brand, CPU, GPU, or country..." />
+        <button class="btn btn-primary btn-sm" id="applyGlobalSearch">Search</button>
+        <button class="btn btn-ghost btn-sm" id="closeSearchDrawer">✕</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- MAIN APPLICATION CONTAINER -->
+  <main id="app">
+    <!-- HOME VIEW -->
+    <section id="view-home" class="view active">
+      <!-- HERO BANNER -->
+      <div class="hero">
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <span class="pill">180+ Unique Laptops • 22 Countries • Global Warranty</span>
+            <h1>FIND YOUR PERFECT LAPTOP</h1>
+            <p>Discover the best laptops for work, gaming and creativity.</p>
+            <div class="hero-cta">
+              <button class="btn btn-primary btn-lg" id="heroExploreBtn">Explore Products</button>
+              <button class="btn btn-outline btn-lg" id="heroShopNowBtn">Shop Now</button>
+            </div>
+            <div class="hero-stats">
+              <div><strong>180</strong><span>Unique Notebooks</span></div>
+              <div><strong>22</strong><span>Countries</span></div>
+              <div><strong>25+</strong><span>Global Brands</span></div>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=1200&q=80" alt="Flagship Laptop" />
+          </div>
+        </div>
+      </div>
+
+      <!-- CAROUSELS ON HOMEPAGE -->
+      <div class="container section-block" id="carousel-featured"></div>
+      <div class="container section-block" id="carousel-brands"></div>
+      <div class="container section-block" id="carousel-gaming"></div>
+      <div class="container section-block" id="carousel-bestsellers"></div>
+      <div class="container section-block" id="carousel-offers"></div>
+
+      <!-- CUSTOMER REVIEWS SECTION -->
+      <div class="container section-block">
+        <div class="section-header">
+          <div>
+            <h2>Customer Reviews</h2>
+            <p class="muted">Verified buyers from around the globe</p>
+          </div>
+        </div>
+        <div class="reviews-grid" id="homeReviewsGrid"></div>
+      </div>
+    </section>
+
+    <!-- CATALOG VIEW -->
+    <section id="view-catalog" class="view">
+      <div class="container section-block">
+        <div class="section-header">
+          <div>
+            <h1 id="catalogTitle">All Notebooks</h1>
+            <p class="muted" id="catalogSubtitle">Showing 180 unique laptops</p>
+          </div>
+          <div class="sort-box">
+            <label for="sortSelect">Sort by:</label>
+            <select id="sortSelect" class="input">
+              <option value="popularity">Popularity</option>
+              <option value="cheapest">Price: Low to High</option>
+              <option value="expensive">Price: High to Low</option>
+              <option value="newest">Newest Arrivals</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="catalog-layout">
+          <!-- FILTER SIDEBAR -->
+          <aside class="filters-panel" id="filtersPanel">
+            <div class="filters-head">
+              <h3>Filters</h3>
+              <button class="btn btn-ghost btn-xs" id="resetFiltersBtn">Reset All</button>
+            </div>
+
+            <div class="filter-group">
+              <label>Search Name</label>
+              <input type="text" id="filterSearch" class="input" placeholder="e.g. Zephyrus, ThinkPad, MacBook..." />
+            </div>
+
+            <div class="filter-group">
+              <label>Category</label>
+              <select id="filterCategory" class="input">
+                <option value="">All Categories</option>
+                <option value="Gaming">Gaming Laptops</option>
+                <option value="Business">Business Laptops</option>
+                <option value="Student">Student Laptops</option>
+                <option value="Ultrabook">Ultrabooks</option>
+                <option value="Workstation">Workstations</option>
+                <option value="Budget">Budget Laptops</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label>Brand</label>
+              <select id="filterBrand" class="input"></select>
+            </div>
+
+            <div class="filter-group">
+              <label>Country</label>
+              <select id="filterCountry" class="input"></select>
+            </div>
+
+            <div class="filter-group">
+              <label>Max Price: $<span id="priceRangeValue">5000</span></label>
+              <input type="range" id="filterMaxPrice" min="250" max="5000" step="50" value="5000" />
+            </div>
+
+            <div class="filter-group">
+              <label>Processor</label>
+              <select id="filterProcessor" class="input">
+                <option value="">All Processors</option>
+                <option value="Intel">Intel Core / Ultra</option>
+                <option value="AMD">AMD Ryzen</option>
+                <option value="Apple Silicon">Apple Silicon (M-Series)</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label>RAM</label>
+              <select id="filterRam" class="input">
+                <option value="">All RAM</option>
+                <option value="8GB">8GB</option>
+                <option value="16GB">16GB</option>
+                <option value="32GB">32GB</option>
+                <option value="64GB">64GB</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label>SSD Storage</label>
+              <select id="filterSsd" class="input">
+                <option value="">All SSD</option>
+                <option value="256GB SSD">256GB SSD</option>
+                <option value="512GB SSD">512GB SSD</option>
+                <option value="1TB SSD">1TB SSD</option>
+                <option value="2TB SSD">2TB SSD</option>
+                <option value="4TB SSD">4TB SSD</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label>Screen Size</label>
+              <select id="filterScreen" class="input">
+                <option value="">All Sizes</option>
+                <option value="13.3&quot;">13.3"</option>
+                <option value="14&quot;">14"</option>
+                <option value="15.6&quot;">15.6"</option>
+                <option value="16&quot;">16"</option>
+                <option value="17.3&quot;">17.3"</option>
+              </select>
+            </div>
+          </aside>
+
+          <!-- PRODUCT GRID -->
+          <div class="catalog-main">
+            <div class="products-grid" id="catalogGrid"></div>
+            <div class="load-more-wrap" id="loadMoreWrap">
+              <button class="btn btn-outline btn-lg" id="loadMoreBtn">Load More Notebooks</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COUNTRIES VIEW -->
+    <section id="view-countries" class="view">
+      <div class="container section-block">
+        <div class="section-header">
+          <div>
+            <h1>Global Countries &amp; Manufacturing Hubs</h1>
+            <p class="muted">22 countries with brand origin vs. country of manufacture details</p>
+          </div>
+        </div>
+        <div class="countries-grid" id="countriesGrid"></div>
+      </div>
+    </section>
+
+    <!-- BRANDS VIEW -->
+    <section id="view-brands" class="view">
+      <div class="container section-block">
+        <div class="section-header">
+          <div>
+            <h1>Laptop Brands</h1>
+            <p class="muted">Click any brand to explore its models in the catalog</p>
+          </div>
+        </div>
+        <div class="brands-grid" id="brandsGrid"></div>
+      </div>
+    </section>
+
+    <!-- CATEGORIES VIEW -->
+    <section id="view-categories" class="view">
+      <div class="container section-block">
+        <div class="section-header">
+          <div>
+            <h1>Notebook Categories</h1>
+            <p class="muted">Tailored machines for every workflow</p>
+          </div>
+        </div>
+        <div class="categories-grid" id="categoriesGrid"></div>
+      </div>
+    </section>
+
+    <!-- PRODUCT DETAILS VIEW -->
+    <section id="view-details" class="view">
+      <div class="container section-block" id="productDetailsContainer"></div>
+    </section>
+
+    <!-- WISHLIST VIEW -->
+    <section id="view-wishlist" class="view">
+      <div class="container section-block">
+        <div class="section-header">
+          <div>
+            <h1>My Wishlist</h1>
+            <p class="muted">Saved laptops for later</p>
+          </div>
+        </div>
+        <div class="products-grid" id="wishlistGrid"></div>
+      </div>
+    </section>
+
+    <!-- CHECKOUT VIEW -->
+    <section id="view-checkout" class="view">
+      <div class="container section-block">
+        <h1>Checkout</h1>
+        <div class="checkout-grid" id="checkoutContainer"></div>
+      </div>
+    </section>
+
+    <!-- PROFILE & ORDERS VIEW -->
+    <section id="view-profile" class="view">
+      <div class="container section-block" id="profileContainer"></div>
+    </section>
+
+    <!-- ABOUT / CONTACT / FAQ VIEW -->
+    <section id="view-about" class="view">
+      <div class="container section-block">
+        <h1>About NOTEBOOK STORE</h1>
+        <p class="lead">NOTEBOOK STORE is an international technology marketplace offering 180+ curated laptops across Gaming, Business, Student, Ultrabook, Workstation, and Budget segments.</p>
+        <div class="info-cards">
+          <div class="card">
+            <h3>Brand Origin vs. Manufacture</h3>
+            <p>Many global brands are headquartered in one country (such as the USA, South Korea, Taiwan, or Japan) while assembling components or full units in specialized manufacturing hubs like China, Vietnam, Malaysia, or Taiwan.</p>
+          </div>
+          <div class="card">
+            <h3>Global Quality &amp; Support</h3>
+            <p>Every unit lists transparent hardware specs, display panels, battery capacity, operating system, and verified buyer ratings.</p>
+          </div>
+        </div>
+
+        <h2 class="mt-40">Frequently Asked Questions (FAQ)</h2>
+        <div class="faq-list" id="faqList"></div>
+      </div>
+    </section>
+
+    <section id="view-contact" class="view">
+      <div class="container section-block">
+        <h1>Contact Us</h1>
+        <div class="contact-grid">
+          <form class="card form-stack" id="contactForm">
+            <h3>Send us a message</h3>
+            <input type="text" class="input" id="contactName" placeholder="Your Full Name" required />
+            <input type="email" class="input" id="contactEmail" placeholder="Your Email Address" required />
+            <textarea class="input" id="contactMessage" rows="4" placeholder="How can we help you?" required></textarea>
+            <button type="submit" class="btn btn-primary">Send Message</button>
+          </form>
+          <div class="card form-stack">
+            <h3>Support Channels</h3>
+            <p><strong>Email:</strong> support@notebookstore.global</p>
+            <p><strong>Phone:</strong> +1 (800) 555-0199</p>
+            <p><strong>Hours:</strong> Mon–Sun, 24/7 Global Support</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SHOPPING CART DRAWER -->
+  <div class="drawer-backdrop" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping Cart">
+    <div class="drawer-header">
+      <h3>Shopping Cart (<span id="drawerCartCount">0</span>)</h3>
+      <button class="icon-btn" id="closeCartBtn">✕</button>
+    </div>
+    <div class="drawer-body" id="cartItemsContainer"></div>
+    <div class="drawer-footer" id="cartFooter">
+      <div class="cart-summary-row">
+        <span>Subtotal</span>
+        <strong id="cartSubtotal">$0.00</strong>
+      </div>
+      <div class="cart-summary-row">
+        <span>Estimated Shipping</span>
+        <span>Free</span>
+      </div>
+      <div class="cart-summary-row total">
+        <span>Total</span>
+        <strong id="cartTotal">$0.00</strong>
+      </div>
+      <button class="btn btn-primary btn-block" id="goToCheckoutBtn">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- AUTH MODAL (LOGIN / REGISTER) -->
+  <div class="modal-backdrop" id="authModalBackdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="auth-tabs">
+          <button class="tab-btn active" id="tabLoginBtn">Login</button>
+          <button class="tab-btn" id="tabRegisterBtn">Register</button>
+        </div>
+        <button class="icon-btn" id="closeAuthModal">✕</button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <form id="loginForm" class="form-stack">
+        <div class="form-field">
+          <label>Email</label>
+          <input type="email" class="input" id="loginEmail" placeholder="you@example.com" required />
+        </div>
+        <div class="form-field">
+          <label>Password</label>
+          <div class="password-wrap">
+            <input type="password" class="input" id="loginPassword" placeholder="••••••••" required />
+            <button type="button" class="eye-btn" data-target="loginPassword">👁️</button>
+          </div>
+        </div>
+        <div class="form-row-between">
+          <label class="checkbox-label">
+            <input type="checkbox" id="rememberMe" /> Remember Me
+          </label>
+          <a href="#" class="link-sm" id="forgotPasswordLink">Forgot Password?</a>
+        </div>
+        <p class="form-error" id="loginError"></p>
+        <button type="submit" class="btn btn-primary btn-block">Login</button>
+      </form>
+
+      <!-- REGISTER FORM -->
+      <form id="registerForm" class="form-stack hidden">
+        <div class="form-field">
+          <label>Full Name</label>
+          <input type="text" class="input" id="regName" placeholder="Alex Morgan" required />
+        </div>
+        <div class="form-field">
+          <label>Email</label>
+          <input type="email" class="input" id="regEmail" placeholder="alex@example.com" required />
+        </div>
+        <div class="form-field">
+          <label>Phone Number</label>
+          <input type="tel" class="input" id="regPhone" placeholder="+1 555 234 5678" required />
+        </div>
+        <div class="form-field">
+          <label>Password</label>
+          <div class="password-wrap">
+            <input type="password" class="input" id="regPassword" placeholder="Min 6 characters" required />
+            <button type="button" class="eye-btn" data-target="regPassword">👁️</button>
+          </div>
+        </div>
+        <div class="form-field">
+          <label>Confirm Password</label>
+          <div class="password-wrap">
+            <input type="password" class="input" id="regConfirmPassword" placeholder="Repeat password" required />
+            <button type="button" class="eye-btn" data-target="regConfirmPassword">👁️</button>
+          </div>
+        </div>
+        <p class="form-error" id="registerError"></p>
+        <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand-logo mb-12">
+          <span class="logo-mark">NB</span>
+          <span class="logo-text">NOTEBOOK <span>STORE</span></span>
+        </div>
+        <p class="muted">Global laptop marketplace with 180+ notebooks across 22 countries.</p>
+      </div>
+      <div>
+        <h4>Marketplace</h4>
+        <a href="#catalog" data-route="catalog">All Notebooks</a>
+        <a href="#brands" data-route="brands">Brands</a>
+        <a href="#countries" data-route="countries">Countries</a>
+        <a href="#categories" data-route="categories">Categories</a>
+      </div>
+      <div>
+        <h4>Account &amp; Info</h4>
+        <a href="#profile" data-route="profile">Order History &amp; Profile</a>
+        <a href="#wishlist" data-route="wishlist">Wishlist</a>
+        <a href="#about" data-route="about">About &amp; FAQ</a>
+        <a href="#contact" data-route="contact">Contact Us</a>
+      </div>
+      <div>
+        <h4>Newsletter</h4>
+        <p class="muted">Get weekly deals and new laptop drops.</p>
+        <form id="newsletterForm" class="newsletter-row">
+          <input type="email" class="input" id="newsletterEmail" placeholder="Enter your email" required />
+          <button type="submit" class="btn btn-primary btn-sm">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 NOTEBOOK STORE. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
